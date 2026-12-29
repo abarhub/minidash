@@ -18,6 +18,7 @@
         <!--		<spring-ai.version>1.1.2</spring-ai.version>-->
         <spring-ai.version>2.0.0-M2</spring-ai.version>
         <jacoco-maven-plugin.version>0.8.14</jacoco-maven-plugin.version>
+        <image-container-version>1.0.1</image-container-version>
     </properties>
 
 
@@ -152,7 +153,11 @@
                         </platforms>
                     </from>
                     <to>
-                        <image>minidash:1.0</image>
+                        <image>minidash</image>
+                        <tags>
+                            <tag>latest</tag>
+                            <tag>${image-container-version}</tag>
+                        </tags>
                     </to>
                 </configuration>
             </plugin>
