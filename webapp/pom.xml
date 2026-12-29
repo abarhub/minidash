@@ -18,7 +18,7 @@
         <!--		<spring-ai.version>1.1.2</spring-ai.version>-->
         <spring-ai.version>2.0.0-M2</spring-ai.version>
         <jacoco-maven-plugin.version>0.8.14</jacoco-maven-plugin.version>
-        <image-container-version>1.0.1</image-container-version>
+        <image-container-version>1.0.2</image-container-version>
     </properties>
 
 
@@ -138,13 +138,20 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>com.google.cloud.tools</groupId>
                 <artifactId>jib-maven-plugin</artifactId>
                 <configuration>
                     <from>
-                        <image>eclipse-temurin:21-jre</image> <!-- adapte à ta version de Java -->
+                        <image>eclipse-temurin:25-jre</image> <!-- adapte à ta version de Java -->
                         <platforms>
                             <platform>
                                 <architecture>arm64</architecture>
@@ -164,6 +171,10 @@
             <plugin>
                 <groupId>org.cyclonedx</groupId>
                 <artifactId>cyclonedx-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>io.github.git-commit-id</groupId>
+                <artifactId>git-commit-id-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
